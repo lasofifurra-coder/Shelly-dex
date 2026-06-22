@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shelly 360° - Pro Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Quicksand', sans-serif; background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%); min-height: 100vh; }
+        .glass { background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(15px); border: 1px solid rgba(255, 255, 255, 0.5); }
+        .gradient-text { background: linear-gradient(to right, #065f46, #047857); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <header class="max-w-6xl mx-auto mb-8 glass p-6 rounded-3xl shadow-lg flex justify-between items-center">
+        <div>
+            <h1 class="text-3xl font-bold gradient-text">Shelly 360° Pro</h1>
+            <p class="text-emerald-800 opacity-80">Centro de Comando Tortuga</p>
+        </div>
+        <div class="w-16 h-16 bg-white rounded-2xl p-2 shadow-inner">
+            <svg viewBox="0 0 24 24" class="fill-emerald-600"><path d="M12 2C8.13 2 5 5.13 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.87-3.13-7-7-7zm0 18c-1.1 0-2-.9-2-2h4c0 1.1-.9 2-2 2z"/></svg>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto grid md:grid-cols-4 gap-6">
+        <!-- Main Control Panel -->
+        <div class="md:col-span-3 space-y-6">
+            <section class="glass p-6 rounded-3xl shadow-lg">
+                <h2 class="text-xl font-bold text-emerald-900 mb-4">Funciones de Gestión</h2>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <button onclick="f1()" class="p-3 bg-emerald-700 text-white rounded-xl text-sm hover:bg-emerald-800 transition">💡 Consejo</button>
+                    <button onclick="f2()" class="p-3 bg-emerald-100 text-emerald-800 rounded-xl text-sm hover:bg-emerald-200 transition">🐢 Humor</button>
+                    <button onclick="f3()" class="p-3 bg-emerald-100 text-emerald-800 rounded-xl text-sm hover:bg-emerald-200 transition">🥗 Dieta</button>
+                    <button onclick="f4()" class="p-3 bg-emerald-100 text-emerald-800 rounded-xl text-sm hover:bg-emerald-200 transition">☀️ UV Timer</button>
+                    <button onclick="f5()" class="p-3 bg-emerald-100 text-emerald-800 rounded-xl text-sm hover:bg-emerald-200 transition">🌡️ Clima</button>
+                    <button onclick="f6()" class="p-3 bg-emerald-100 text-emerald-800 rounded-xl text-sm hover:bg-emerald-200 transition">🩺 Salud</button>
+                    <button onclick="f7()" class="p-3 bg-emerald-100 text-emerald-800 rounded-xl text-sm hover:bg-emerald-200 transition">📏 Tamaño</button>
+                </div>
+                <div id="display" class="mt-6 p-6 bg-white/50 rounded-2xl text-center font-bold text-emerald-900 min-h-[100px] flex items-center justify-center">
+                    Selecciona una función para comenzar
+                </div>
+            </section>
+        </div>
+
+        <!-- Sidebar -->
+        <aside class="glass p-6 rounded-3xl shadow-lg h-fit">
+            <h2 class="text-lg font-bold text-emerald-900 mb-4">Info Rápida</h2>
+            <div class="space-y-3 text-sm">
+                <div class="flex justify-between"><span>Especie:</span><span class="font-bold">Testudo</span></div>
+                <div class="flex justify-between"><span>Peso:</span><span class="font-bold">Saludable</span></div>
+                <div class="mt-4 p-4 bg-emerald-800/10 rounded-xl text-center">
+                    <p class="text-[60px]">🐢</p>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <script>
+        const f1 = () => document.getElementById('display').innerText = "Consejo: Mantén el sustrato siempre un poco húmedo, ¡a Shelly le encanta!";
+        const f2 = () => document.getElementById('display').innerText = "Estado: Shelly está muy activa y exploradora hoy.";
+        const f3 = () => document.getElementById('display').innerText = "Dieta: Hoy toca una mezcla de trébol y hojas de diente de león.";
+        const f4 = () => document.getElementById('display').innerText = "Timer UV: Shelly ha tomado sol por 15 minutos hoy. ¡Excelente!";
+        const f5 = () => document.getElementById('display').innerText = "Clima: La zona caliente está a 32°C. Temperatura ideal.";
+        const f6 = () => document.getElementById('display').innerText = "Salud: Ojos brillantes y buen apetito. ¡Todo en orden!";
+        const f7 = () => document.getElementById('display').innerText = "Tamaño: Shelly está creciendo muy bien, ¡es toda una campeona!";
+    </script>
+</body>
+</html>
